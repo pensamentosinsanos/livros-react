@@ -1,122 +1,127 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React, { useState } from 'react';
+import dadosLivros from './data/livros.json';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [busca, setBusca] = useState('');
+  const [favoritos, setFavoritos] = useState([]);
+  const [filtroCategoria, setFiltroCategoria] = useState('todos');
+
+  const alternarFavorito = (id) => {
+    if (favoritos.includes(id)) {
+      setFavoritos(favoritos.filter(idFav => idFav !== id));
+    } else {
+      setFavoritos([...favoritos, id]);
+    }
+  };
+
+  const livrosFiltrados = dadosLivros.filter((livro) => {
+    const edwardLendoMente = 
+      livro.titulo.toLowerCase().includes(busca.toLowerCase()) ||
+      livro.genero.toLowerCase().includes(busca.toLowerCase());
+
+    if (!edwardLendoMente) return false;
+
+    if (filtroCategoria === 'favoritos') {
+      return favoritos.includes(livro.id);
+    }
+    if (filtroCategoria === 'principal') {
+      return livro.id >= 1 && livro.id <= 4;
+    }
+    if (filtroCategoria === 'spinoffs') {
+      return livro.id > 4;
+    }
+
+    return true;
+  });
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="container-app">
+      <header className="cabecalho-app">
+        <div className="area-logo">
+          <h1>The Twilight Saga</h1>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+        <p className="subtitulo">Biblioteca Digital • Todos os Livros da Saga</p>
+        
+        <div className="container-busca">
+          <input
+            type="text"
+            placeholder="Procurar livro ou segredo dos Cullen..."
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            className="input-busca"
+          />
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div className="botoes-filtro">
+          <button 
+            className={`btn-filtro ${filtroCategoria === 'todos' ? 'brilhando-no-sol' : ''}`}
+            onClick={() => setFiltroCategoria('todos')}
+          >
+            Todos
+          </button>
+          <button 
+            className={`btn-filtro ${filtroCategoria === 'principal' ? 'brilhando-no-sol' : ''}`}
+            onClick={() => setFiltroCategoria('principal')}
+          >
+            Saga Principal
+          </button>
+          <button 
+            className={`btn-filtro ${filtroCategoria === 'spinoffs' ? 'brilhando-no-sol' : ''}`}
+            onClick={() => setFiltroCategoria('spinoffs')}
+          >
+            Spin-offs & Guias
+          </button>
+          <button 
+            className={`btn-filtro ${filtroCategoria === 'favoritos' ? 'brilhando-no-sol' : ''}`}
+            onClick={() => setFiltroCategoria('favoritos')}
+          >
+            Favoritos ♥ ({favoritos.length})
+          </button>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <main className="grade-catalogo">
+        {livrosFiltrados.length > 0 ? (
+          livrosFiltrados.map((livro) => {
+            const ehFavorito = favoritos.includes(livro.id);
+            return (
+              <div key={livro.id} className="cartao-livro">
+                <button 
+                  className={`selo-favorito ${ehFavorito ? 'sangue-bom' : ''}`}
+                  onClick={() => alternarFavorito(livro.id)}
+                  title={ehFavorito ? "Remover dos favoritos" : "Adicionar aos favoritos"}
+                >
+                  {ehFavorito ? '❤️' : '🤍'}
+                </button>
+
+                <div className="embrulho-capa-livro">
+                  <img src={livro.capa} alt={`Capa de ${livro.titulo}`} className="capa-livro" />
+                </div>
+                <div className="info-livro">
+                  <span className="genero-livro">{livro.genero}</span>
+                  <h2 className="titulo-livro">{livro.titulo}</h2>
+                  <div className="detalhes-livro">
+                    <p><strong>Autor:</strong> {livro.autor}</p>
+                    <p><strong>Publicação:</strong> {livro.ano}</p>
+                  </div>
+                  <button className="botao-ler" onClick={() => alert(`Abrindo o leitor para: ${livro.titulo}...`)}>
+                    Ler Agora
+                  </button>
+                </div>
+              </div>
+            );
+          })
+        ) : (
+          <p className="sem-resultados">Os Volturis sumiram com este livro da biblioteca...</p>
+        )}
+      </main>
+
+      <footer className="rodape-app">
+        <p>"E assim o leão se apaixonou pelo cordeiro..."</p>
+        <p>Feito Por: Vitoria Carlosso</p>
+      </footer>
+    </div>
+  );
 }
 
-export default App
+export default App;

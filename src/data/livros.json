@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "titulo": "Crepúsculo",
+    "autor": "Stephenie Meyer",
+    "ano": 2005,
+    "genero": "Romance / Fantasia",
+    "capa": "https://i.pinimg.com/webp85/736x/63/98/ba/6398bab95ac9d19efc30eb86a9098e5e.webp"
+  },
+  {
+    "id": 2,
+    "titulo": "Lua Nova",
+    "autor": "Stephenie Meyer",
+    "ano": 2006,
+    "genero": "Romance / Fantasia",
+    "capa": "https://i.pinimg.com/736x/ac/05/68/ac0568b50421c7d9c99eaf284700c33e.jpg"
+  },
+  {
+    "id": 3,
+    "titulo": "Eclipse",
+    "autor": "Stephenie Meyer",
+    "ano": 2007,
+    "genero": "Romance / Fantasia",
+    "capa": "https://i.pinimg.com/1200x/64/ff/28/64ff283b241b1b8c76aa60f382597bc7.jpg"
+  },
+  {
+    "id": 4,
+    "titulo": "Amanhecer",
+    "autor": "Stephenie Meyer",
+    "ano": 2008,
+    "genero": "Romance / Fantasia",
+    "capa": "https://i.pinimg.com/736x/28/ec/71/28ec7115787a852dc0deccb6c32820c3.jpg"
+  },
+  {
+    "id": 5,
+    "titulo": "Sol da Meia-Noite",
+    "autor": "Stephenie Meyer",
+    "ano": 2020,
+    "genero": "Romance / Fantasia",
+    "capa": "https://i.pinimg.com/736x/df/f7/6b/dff76b101931f1ee647e1d8c45c6f06d.jpg"
+  },
+  {
+    "id": 6,
+    "titulo": "A Breve Segunda Vida de Bree Tanner",
+    "autor": "Stephenie Meyer",
+    "ano": 2010,
+    "genero": "Romance / Fantasia",
+    "capa": "https://i.pinimg.com/736x/84/a0/70/84a070c352dceff1eb452f8aabe3609b.jpg"
+  },
+  {
+    "id": 7,
+    "titulo": "Vida e Morte: Crepúsculo Reimaginado",
+    "autor": "Stephenie Meyer",
+    "ano": 2015,
+    "genero": "Romance / Fantasia",
+    "capa": "https://i.pinimg.com/736x/24/d6/73/24d673320ca93f6a979726481a9e854a.jpg"
+  },
+  {
+    "id": 8,
+    "titulo": "Crepúsculo: Guia Oficial Ilustrado da Série",
+    "autor": "Stephenie Meyer",
+    "ano": 2011,
+    "genero": "Guia / Enciclopédia",
+    "capa": "https://i.pinimg.com/736x/a0/c9/2d/a0c92d147e11dfab466a23b2fa11cc6c.jpg"
+  }
+]
